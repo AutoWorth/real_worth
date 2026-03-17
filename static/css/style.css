@@ -1,0 +1,330 @@
+/* ═══════════════════════════════════════════════════════════
+   AutoWorth — Premium Automotive Design System
+   Inspired by Porsche, Lamborghini, BMW web design
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Base Reset ────────────────────────────────────────────── */
+::selection {
+    background: rgba(200, 168, 78, 0.3);
+    color: white;
+}
+
+/* ── Navigation ────────────────────────────────────────────── */
+.nav-link {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.35);
+    padding: 8px 18px;
+    border-radius: 6px;
+    transition: color 0.3s ease, background 0.3s ease;
+    text-decoration: none;
+}
+
+.nav-link:hover {
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.nav-active {
+    color: white !important;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Form Inputs ───────────────────────────────────────────── */
+.form-label {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #737373;
+    margin-bottom: 8px;
+}
+
+.form-input {
+    width: 100%;
+    background: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #e5e5e5;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    outline: none;
+}
+
+.form-input::placeholder {
+    color: #404040;
+}
+
+.form-input:focus {
+    border-color: rgba(200, 168, 78, 0.4);
+    box-shadow: 0 0 0 3px rgba(200, 168, 78, 0.06);
+}
+
+.form-input option {
+    background: #141414;
+    color: #e5e5e5;
+}
+
+.input-error {
+    border-color: #b91c1c !important;
+    box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.1) !important;
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #c8a84e;
+    color: #0a0a0a;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: #dabb5e;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 30px rgba(200, 168, 78, 0.15);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-ghost-danger {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #737373;
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-ghost-danger:hover {
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.2);
+    background: rgba(239, 68, 68, 0.04);
+}
+
+/* ── Result Card ───────────────────────────────────────────── */
+.result-card {
+    animation: resultFade 0.5s ease-out;
+}
+
+@keyframes resultFade {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.price-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+/* ── Stat Cards ────────────────────────────────────────────── */
+.stat-card {
+    background: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    padding: 24px;
+    transition: border-color 0.3s ease;
+}
+
+.stat-card:hover {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #525252;
+    margin-bottom: 12px;
+}
+
+.stat-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+}
+
+/* ── Chart Cards ───────────────────────────────────────────── */
+.chart-card {
+    background: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    padding: 28px;
+    transition: border-color 0.3s ease;
+}
+
+.chart-card:hover {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.chart-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #525252;
+    margin-bottom: 20px;
+}
+
+canvas {
+    max-height: 280px;
+}
+
+/* ── History Rows ──────────────────────────────────────────── */
+.history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    background: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    transition: all 0.25s ease;
+}
+
+.history-row:hover {
+    background: #151515;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Tags / Chips ──────────────────────────────────────────── */
+.tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #c8a84e;
+    background: rgba(200, 168, 78, 0.08);
+    border: 1px solid rgba(200, 168, 78, 0.12);
+    padding: 3px 10px;
+    border-radius: 5px;
+}
+
+.tag-muted {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    color: #525252;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 3px 10px;
+    border-radius: 5px;
+}
+
+/* ── Toggle Radio Buttons (Boolean features) ──────────────── */
+.toggle-label {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.toggle-radio {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    background: #141414;
+    margin-right: 6px;
+    transition: all 0.2s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.toggle-radio:checked {
+    border-color: #c8a84e;
+    background: #c8a84e;
+}
+
+.toggle-radio:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #0a0a0a;
+}
+
+.toggle-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: #a3a3a3;
+}
+
+/* ── SHAP Impact Bars ─────────────────────────────────────── */
+.shap-bar {
+    padding: 4px 0;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* ── Smooth transitions ────────────────────────────────────── */
+a, button {
+    transition: all 0.25s ease;
+}
+
+/* ── Responsive fine-tuning ────────────────────────────────── */
+@media (max-width: 640px) {
+    .price-value {
+        font-size: 2.2rem;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+}

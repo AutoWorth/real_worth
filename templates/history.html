@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title_suffix %} — History{% endblock %}
+{% block nav_history %}nav-active{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6">
+    <div>
+        <p class="font-display text-sm tracking-[0.3em] uppercase text-accent mb-4">Records</p>
+        <h1 class="font-display text-5xl md:text-7xl font-bold tracking-tight uppercase text-white leading-[0.9]">
+            Prediction<br><span class="text-accent">History.</span>
+        </h1>
+    </div>
+    {% if predictions %}
+    <form action="/history/clear" method="POST"
+          onsubmit="return confirm('Clear all prediction records?')">
+        <button type="submit" class="btn-ghost-danger">
+            Clear All
+        </button>
+    </form>
+    {% endif %}
+</div>
+
+{% if predictions %}
+<div class="space-y-3">
+    {% for pred in predictions %}
+    <div class="history-row group">
+        <div class="flex items-center gap-4 min-w-0">
+            <!-- Index -->
+            <span class="font-mono text-xs text-neutral-600 w-6 shrink-0 tabular-nums">{{ "%02d" | format(loop.index) }}</span>
+
+            <!-- Timestamp -->
+            <span class="font-mono text-xs text-neutral-500 shrink-0 hidden sm:block">
+                {{ pred.created_at[:16] | replace('T', ' &middot; ') }}
+            </span>
+
+            <!-- Tags -->
+            <div class="flex flex-wrap gap-1.5 min-w-0">
+                {% for feat in metadata.categorical_features %}
+                {% if feat.name in pred.input_data %}
+                <span class="tag">{{ pred.input_data[feat.name] }}</span>
+                {% endif %}
+                {% endfor %}
+                {% for feat in metadata.numeric_features[:2] %}
+                {% if feat.name in pred.input_data %}
+                <span class="tag-muted">{{ pred.input_data[feat.name] }} {{ feat.label.split('(')[-1].replace(')','') if '(' in feat.label else '' }}</span>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="flex items-center gap-6 shrink-0">
+            <!-- Price -->
+            <span class="font-display text-lg font-bold text-white tracking-wide tabular-nums">
+                {{ pred.predicted_price | inr }}
+            </span>
+
+            <!-- Delete -->
+            <form action="/history/delete/{{ pred.id }}" method="POST" class="opacity-0 group-hover:opacity-100 transition-opacity">
+                <button type="submit" class="text-neutral-600 hover:text-red-400 transition-colors p-1" title="Delete">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="mt-8 text-center">
+    <p class="text-neutral-600 text-sm">{{ predictions | length }} record{{ 's' if predictions | length != 1 }}</p>
+</div>
+
+{% else %}
+<!-- Empty State -->
+<div class="text-center py-24">
+    <div class="w-20 h-20 mx-auto mb-8 rounded-full border border-white/[0.06] flex items-center justify-center">
+        <svg class="w-8 h-8 text-neutral-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+    </div>
+    <p class="font-display text-sm tracking-[0.2em] uppercase text-neutral-500 mb-3">No Records Yet</p>
+    <p class="text-neutral-600 text-sm mb-8">Your prediction history will appear here</p>
+    <a href="/" class="btn-primary inline-flex">
+        <span>Make First Prediction</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+    </a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Instance data (local DB)
+instance/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Distribution
+dist/
+build/
+*.egg-info/

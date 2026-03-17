@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block title_suffix %} — Predict{% endblock %}
+{% block nav_predict %}nav-active{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="mb-16">
+    <p class="font-display text-sm tracking-[0.3em] uppercase text-accent mb-4">Price Estimation</p>
+    <h1 class="font-display text-5xl md:text-7xl font-bold tracking-tight uppercase text-white leading-[0.9]">
+        Know Your<br>Car's <span class="text-accent">Worth.</span>
+    </h1>
+    <p class="mt-6 text-neutral-500 max-w-lg text-[15px] leading-relaxed">
+        Enter your vehicle specifications below. Our machine learning model analyzes thousands of data points to deliver an accurate market valuation.
+    </p>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-8 lg:gap-12">
+    <!-- Prediction Form (2 cols) -->
+    <div class="lg:col-span-2">
+        <form id="predict-form" action="/predict" method="POST">
+
+            <!-- Section: Vehicle Identity -->
+            <div class="mb-10">
+                <h2 class="font-display text-xs tracking-[0.25em] uppercase text-neutral-500 mb-6 pb-3 border-b border-white/[0.06]">
+                    Vehicle Identity
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
+                    {% for feat in metadata.categorical_features %}
+                    {% if feat.name == 'brand' %}
+                    <div class="form-group">
+                        <label for="{{ feat.name }}" class="form-label">{{ feat.label }}</label>
+                        <select id="{{ feat.name }}"
+                                name="{{ feat.name }}"
+                                required
+                                class="form-input cursor-pointer">
+                            <option value="" disabled {{ 'selected' if not input_data }}>Select Brand</option>
+                            {% for option in feat.options %}
+                            <option value="{{ option }}"
+                                    {{ 'selected' if input_data and input_data[feat.name] == option }}>
+                                {{ option }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+
+                    {% for feat in metadata.get('target_encoded_features', []) %}
+                    <div class="form-group">
+                        <label for="{{ feat.name }}" class="form-label">{{ feat.label }}</label>
+                        <select id="{{ feat.name }}"
+                                name="{{ feat.name }}"
+                                required
+                                class="form-input cursor-pointer">
+                            <option value="" disabled {{ 'selected' if not input_data }}>Select Model</option>
+                            {% for option in feat.options %}
+                            <option value="{{ option }}"
+                                    {{ 'selected' if input_data and input_data[feat.name] == option }}>
+                                {{ option }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Section: Performance -->
+            <div class="mb-10">
+                <h2 class="font-display text-xs tracking-[0.25em] uppercase text-neutral-500 mb-6 pb-3 border-b border-white/[0.06]">
+                    Performance & Specifications
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-5">
+                    {% for feat in metadata.numeric_features %}
+                    <div class="form-group">
+                        <label for="{{ feat.name }}" class="form-label">{{ feat.label }}</label>
+                        <input type="number"
+                               id="{{ feat.name }}"
+                               name="{{ feat.name }}"
+                               min="{{ feat.min }}"
+                               max="{{ feat.max }}"
+                               step="{{ feat.step }}"
+                               value="{{ input_data[feat.name] if input_data else '' }}"
+                               required
+                               class="form-input"
+                               placeholder="{{ feat.min }} &ndash; {{ feat.max }}">
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Section: Vehicle History -->
+            {% if metadata.get('boolean_features', []) %}
+            <div class="mb-10">
+                <h2 class="font-display text-xs tracking-[0.25em] uppercase text-neutral-500 mb-6 pb-3 border-b border-white/[0.06]">
+                    Vehicle History
+                </h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-5">
+                    {% for feat in metadata.get('boolean_features', []) %}
+                    <div class="form-group">
+                        <label class="form-label">{{ feat.label }}</label>
+                        <div class="flex gap-4 mt-2">
+                            <label class="toggle-label">
+                                <input type="radio" name="{{ feat.name }}" value="1"
+                                       {{ 'checked' if input_data and input_data[feat.name]|string == '1' }}
+                                       class="toggle-radio">
+                                <span class="toggle-text">Yes</span>
+                            </label>
+                            <label class="toggle-label">
+                                <input type="radio" name="{{ feat.name }}" value="0"
+                                       {{ 'checked' if not input_data or input_data[feat.name]|string == '0' }}
+                                       class="toggle-radio">
+                                <span class="toggle-text">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Section: Configuration -->
+            <div class="mb-10">
+                <h2 class="font-display text-xs tracking-[0.25em] uppercase text-neutral-500 mb-6 pb-3 border-b border-white/[0.06]">
+                    Configuration
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-5">
+                    {% for feat in metadata.categorical_features %}
+                    {% if feat.name != 'brand' %}
+                    <div class="form-group">
+                        <label for="{{ feat.name }}" class="form-label">{{ feat.label }}</label>
+                        <select id="{{ feat.name }}"
+                                name="{{ feat.name }}"
+                                required
+                                class="form-input cursor-pointer">
+                            <option value="" disabled {{ 'selected' if not input_data }}>Select</option>
+                            {% for option in feat.options %}
+                            <option value="{{ option }}"
+                                    {{ 'selected' if input_data and input_data[feat.name] == option }}>
+                                {{ option }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary">
+                <span>Get Valuation</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <!-- Result Panel (1 col) -->
+    <div class="lg:col-span-1">
+        {% if prediction is not none %}
+        <div class="result-card bg-surface-2 rounded-2xl p-8 border border-white/[0.06] sticky top-[96px]">
+            <!-- Estimated Value -->
+            <div class="border-b border-white/[0.06] pb-6 mb-6">
+                <p class="font-display text-xs tracking-[0.25em] uppercase text-accent mb-5">Estimated Value</p>
+                <div class="price-value text-white">{{ prediction | inr }}</div>
+            </div>
+
+            <!-- Price Range -->
+            {% if price_range %}
+            <div class="border-b border-white/[0.06] pb-6 mb-6">
+                <p class="font-display text-xs tracking-[0.25em] uppercase text-neutral-600 mb-3">
+                    {{ price_range.confidence }}% Confidence Range
+                </p>
+                <div class="flex items-center gap-3">
+                    <span class="text-neutral-400 text-sm font-mono">{{ price_range.low | inr }}</span>
+                    <div class="flex-1 h-2 bg-surface-4 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-accent/40 to-accent rounded-full" style="width: 100%"></div>
+                    </div>
+                    <span class="text-neutral-400 text-sm font-mono">{{ price_range.high | inr }}</span>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- SHAP Explanation -->
+            {% if shap_factors %}
+            <div class="border-b border-white/[0.06] pb-6 mb-6">
+                <p class="font-display text-xs tracking-[0.25em] uppercase text-neutral-600 mb-4">Key Price Factors</p>
+                <div class="space-y-2">
+                    {% for factor in shap_factors[:6] %}
+                    <div class="shap-bar">
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-neutral-500">{{ factor.feature }}</span>
+                            <span class="{{ 'text-green-400' if factor.impact > 0 else 'text-red-400' }} font-mono">
+                                {{ '+' if factor.impact > 0 }}{{ factor.impact | inr }}
+                            </span>
+                        </div>
+                        {% set max_impact = shap_factors[0].impact|abs if shap_factors else 1 %}
+                        {% set bar_width = ((factor.impact|abs / max_impact) * 100)|int %}
+                        <div class="h-1.5 bg-surface-4 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full {{ 'bg-green-500/60' if factor.impact > 0 else 'bg-red-500/60' }}"
+                                 style="width: {{ bar_width }}%"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Input Summary -->
+            <div>
+                <p class="font-display text-xs tracking-[0.25em] uppercase text-neutral-600 mb-4">Spec Summary</p>
+                <div class="space-y-2 max-h-48 overflow-y-auto">
+                    {% for feat in metadata.numeric_features %}
+                    <div class="flex justify-between text-sm">
+                        <span class="text-neutral-500">{{ feat.label }}</span>
+                        <span class="text-neutral-300 font-medium tabular-nums">{{ input_data[feat.name] }}</span>
+                    </div>
+                    {% endfor %}
+                    {% for feat in metadata.categorical_features %}
+                    <div class="flex justify-between text-sm">
+                        <span class="text-neutral-500">{{ feat.label }}</span>
+                        <span class="text-white font-medium">{{ input_data[feat.name] }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-white/[0.06]">
+                <p class="text-neutral-700 text-[11px] font-mono mb-4">Model: {{ metadata.best_model }} | R&sup2;: {{ metadata.metrics.r2_score }}</p>
+                <div class="flex gap-6">
+                    <a href="/" class="text-accent text-sm font-medium hover:text-accent-hover transition-colors">New Prediction</a>
+                    <a href="/history" class="text-neutral-500 text-sm font-medium hover:text-neutral-300 transition-colors">View History</a>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <!-- Empty State -->
+        <div class="bg-surface-1 rounded-2xl p-10 text-center border border-white/[0.04] sticky top-[96px]">
+            <div class="w-16 h-16 mx-auto mb-6 rounded-full border border-white/[0.06] flex items-center justify-center">
+                <svg class="w-7 h-7 text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                          d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <p class="font-display text-sm tracking-[0.15em] uppercase text-neutral-500 mb-2">Awaiting Input</p>
+            <p class="text-neutral-600 text-sm">Enter vehicle specs to get a market valuation</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/predict.js"></script>
+{% endblock %}
